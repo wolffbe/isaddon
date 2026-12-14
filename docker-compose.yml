@@ -1,0 +1,38 @@
+# The ISAdd-On's back end: a MySQL database with the banners and an Express
+# server that hands them out. The add-on talks to http://localhost:8080.
+name: isaddon
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: isaddon
+      MYSQL_USER: isaddon
+      MYSQL_PASSWORD: isaddon
+      MYSQL_ROOT_PASSWORD: isaddon-root
+    volumes:
+      - ./server/db/isaddon.sql:/docker-entrypoint-initdb.d/isaddon.sql:ro
+      - db-data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uisaddon", "-pisaddon"]
+      interval: 3s
+      retries: 40
+
+  server:
+    build: ./server
+    environment:
+      DB_HOST: db
+      DB_USER: isaddon
+      DB_PASSWORD: isaddon
+      DB_NAME: isaddon
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

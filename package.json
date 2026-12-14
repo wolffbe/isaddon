@@ -1,0 +1,16 @@
+{
+  "name": "isaddon",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Builds and tests the ISAdd-On browser extension",
+  "scripts": {
+    "build": "web-ext build --source-dir extension --artifacts-dir dist --overwrite-dest",
+    "lint": "web-ext lint --source-dir extension",
+    "start": "web-ext run --source-dir extension --start-url http://demo.localhost:8080/demo.html",
+    "test": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.10.0",
+    "web-ext": "^8.7.0"
+  }
+}

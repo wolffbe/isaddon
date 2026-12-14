@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>Das Beispielblatt – Demo-Seite für das ISAdd-On</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--
+        A made-up news site for trying the ISAdd-On. Its four ad slots have
+        exactly the sizes of the ISA banners (leaderboard 468x60, square
+        250x250, skyscraper 120x600, billboard 970x250), so the banners fill
+        them without scaling. Each slot sits in its own container, because
+        the add-on puts at most one banner into a container. The slot IDs are
+        ones EasyList hides. Open this page as
+        http://demo.localhost:8080/demo.html: EasyList leaves localhost alone.
+    -->
+    <style>
+        :root {
+            --ink: #1d1d1f;
+            --muted: #6b6b70;
+            --line: #e4e2dc;
+            --paper: #faf9f6;
+            --accent: #b3261e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 16px/1.6 Georgia, "Times New Roman", serif;
+        }
+        a { color: inherit; text-decoration: none; }
+        .page { width: 1010px; margin: 0 auto; padding: 0 20px; }
+        .sans { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+
+        /* masthead with the leaderboard next to the title */
+        .topbar { border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+        .topbar .page { display: flex; justify-content: space-between; padding-top: 6px; padding-bottom: 6px; }
+        .masthead .page { display: flex; align-items: center; justify-content: space-between; height: 110px; }
+        .logo { font-size: 40px; font-weight: bold; letter-spacing: -1px; line-height: 1; }
+        .logo span { color: var(--accent); }
+        .tagline { font-size: 13px; color: var(--muted); margin-top: 6px; }
+        nav { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--line); background: #fff; }
+        nav .page { display: flex; gap: 26px; height: 44px; align-items: center; font-size: 14px; font-weight: 600; }
+        nav a:first-child { color: var(--accent); }
+
+        /* ad slots: a small label above, the slot itself has the banner's size */
+        .box { display: flex; flex-direction: column; align-items: center; }
+        .slot-label {
+            font: 10px/1 "Segoe UI", Helvetica, Arial, sans-serif;
+            letter-spacing: 1.5px; text-transform: uppercase; color: #a3a19b;
+            margin-bottom: 5px; align-self: stretch; text-align: center;
+        }
+        .slot {
+            display: flex; align-items: center; justify-content: center;
+            background: repeating-linear-gradient(45deg, #f1efe9, #f1efe9 10px, #ebe8e0 10px, #ebe8e0 20px);
+            border: 1px dashed #cfcbc0; color: #9b978c;
+            font: 12px "Segoe UI", Helvetica, Arial, sans-serif;
+        }
+        .box img.picinjection-image { box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+        /* layout: article, sidebar, skyscraper rail */
+        .main { display: grid; grid-template-columns: 1fr 250px 120px; gap: 30px; margin-top: 30px; }
+        .kicker { font: 600 12px "Segoe UI", Helvetica, Arial, sans-serif; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+        h1 { font-size: 38px; line-height: 1.15; margin: 8px 0 12px; }
+        .lead { font-size: 19px; color: #3a3a3d; margin: 0 0 14px; }
+        .byline { font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+        .hero {
+            height: 260px; border-radius: 4px; margin-bottom: 18px;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(255,255,255,.25), transparent 40%),
+                linear-gradient(135deg, #24394f 0%, #3d5a73 55%, #b3261e 140%);
+            display: flex; align-items: flex-end; padding: 14px;
+            color: #fff; font: 12px "Segoe UI", Helvetica, Arial, sans-serif;
+        }
+        article p { margin: 0 0 16px; }
+        article h2 { font-size: 22px; margin: 26px 0 10px; }
+
+        aside h3, .more h3 {
+            font: 700 13px "Segoe UI", Helvetica, Arial, sans-serif; text-transform: uppercase;
+            letter-spacing: 1px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin: 0 0 12px;
+        }
+        .list { list-style: none; padding: 0; margin: 0 0 28px; counter-reset: n; }
+        .list li { counter-increment: n; display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.35; }
+        .list li::before { content: counter(n); font: 700 22px Georgia, serif; color: var(--accent); min-width: 18px; }
+        .rail { position: sticky; top: 20px; align-self: start; }
+
+        /* teasers and billboard */
+        .wide-box { margin: 40px 0; }
+        .more { margin-top: 10px; }
+        .teasers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+        .teaser .pic { height: 140px; border-radius: 4px; margin-bottom: 10px; }
+        .teaser h4 { font-size: 19px; line-height: 1.25; margin: 4px 0 6px; }
+        .teaser p { font-size: 14px; color: #4a4a4e; margin: 0; }
+        footer { margin-top: 50px; background: var(--ink); color: #bdbcb8; font-size: 13px; }
+        footer .page { padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <div class="topbar sans">
+        <div class="page">
+            <span>Montag, 14. Dezember 2026</span>
+            <span>Demo-Seite für das ISAdd-On · alle Inhalte sind erfunden</span>
+        </div>
+    </div>
+
+    <header class="masthead">
+        <div class="page">
+            <div>
+                <div class="logo">Das Beispiel<span>blatt</span></div>
+                <div class="tagline sans">Nachrichten aus einer Stadt, die es nicht gibt</div>
+            </div>
+            <div class="box">
+                <div class="slot-label">Anzeige</div>
+                <div id="ad-container-leaderboard" class="slot" style="width:468px;height:60px">Werbung 468 × 60</div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sans">
+        <div class="page">
+            <a href="#">Startseite</a><a href="#">Politik</a><a href="#">Wirtschaft</a>
+            <a href="#">Digital</a><a href="#">Kultur</a><a href="#">Sport</a><a href="#">Region</a>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="main">
+            <article>
+                <div class="kicker">Digital</div>
+                <h1>Wie ein Klick auf einen Anhang eine ganze Stadtverwaltung lahmlegte</h1>
+                <p class="lead">Eine gefälschte Rechnung, ein müder Freitagnachmittag und kein zweiter Blick:
+                Der Angriff auf das Rathaus von Musterstadt zeigt, warum Schulungen mehr sind als Pflicht.</p>
+                <div class="byline sans">Von Erika Mustermann · 6 Min. Lesezeit</div>
+                <div class="hero">Symbolbild</div>
+
+                <p>Es war eine E-Mail wie viele andere. Absender: ein bekannter Lieferant. Betreff:
+                „Offene Rechnung Nr. 4711 – bitte prüfen“. Im Anhang ein Dokument, das sich erst nach dem
+                Aktivieren von Makros richtig anzeigen ließ. Wenige Minuten später waren die ersten Laufwerke
+                verschlüsselt.</p>
+                <p>„Technisch war alles auf dem neuesten Stand“, sagt der IT-Leiter der Verwaltung. „Aber die
+                beste Firewall hilft nichts, wenn jemand die Tür von innen aufmacht.“ Drei Wochen dauerte es,
+                bis alle Ämter wieder normal arbeiten konnten.</p>
+
+                <h2>Der Mensch als letzte Verteidigungslinie</h2>
+                <p>Fachleute sind sich einig: Die meisten erfolgreichen Angriffe beginnen nicht mit einer
+                Sicherheitslücke in der Software, sondern mit einer Person, die getäuscht wird. Klassische
+                Schulungen erreichen viele Beschäftigte aber kaum – zu selten, zu theoretisch, zu weit weg
+                vom Arbeitsalltag.</p>
+                <p>Neue Ansätze setzen deshalb auf kurze, wiederkehrende Hinweise genau dort, wo Menschen
+                ohnehin hinschauen: im Browser. Statt Werbung erscheinen dort kleine Banner zu Phishing,
+                Passwörtern oder dem gesperrten Bildschirm beim Verlassen des Arbeitsplatzes.</p>
+
+                <h2>Was jetzt hilft</h2>
+                <p>Unerwartete Anhänge nie ungeprüft öffnen, Makros nur nach Rücksprache aktivieren und bei
+                Zweifeln lieber einmal zu viel bei der IT nachfragen. „Niemand wird dafür kritisiert, dass er
+                fragt“, sagt der IT-Leiter. „Teuer wird es nur, wenn keiner fragt.“</p>
+            </article>
+
+            <aside>
+                <h3>Meistgelesen</h3>
+                <ol class="list">
+                    <li><a href="#">Neues Parkhaus am Bahnhof soll im Frühjahr öffnen</a></li>
+                    <li><a href="#">Stadtwerke warnen vor falschen Ablesern an der Haustür</a></li>
+                    <li><a href="#">Wochenmarkt zieht wegen Bauarbeiten um</a></li>
+                    <li><a href="#">Handball: Heimsieg in letzter Sekunde</a></li>
+                </ol>
+                <div class="box">
+                    <div class="slot-label">Anzeige</div>
+                    <div id="ad-container-mpu" class="slot" style="width:250px;height:250px">Werbung 250 × 250</div>
+                </div>
+            </aside>
+
+            <div class="rail">
+                <div class="box">
+                    <div class="slot-label">Anzeige</div>
+                    <div id="ad-slot-right" class="slot" style="width:120px;height:600px">Werbung 120 × 600</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box wide-box">
+            <div class="slot-label">Anzeige</div>
+            <div id="banner-ad-large" class="slot" style="width:970px;height:250px">Werbung 970 × 250</div>
+        </div>
+
+        <section class="more">
+            <h3>Mehr aus dem Ressort Digital</h3>
+            <div class="teasers">
+                <div class="teaser">
+                    <div class="pic" style="background:linear-gradient(135deg,#3d5a73,#8fb3c9)"></div>
+                    <div class="kicker">Ratgeber</div>
+                    <h4>Fünf Zeichen, an denen Sie eine Phishing-Mail erkennen</h4>
+                    <p>Absender, Anrede, Zeitdruck: worauf es beim zweiten Blick ankommt.</p>
+                </div>
+                <div class="teaser">
+                    <div class="pic" style="background:linear-gradient(135deg,#6b4f2a,#d8b26e)"></div>
+                    <div class="kicker">Arbeitswelt</div>
+                    <h4>Öffentliches WLAN im Café: Was Sie dort besser lassen</h4>
+                    <p>Warum das Gratis-Netz nicht der richtige Ort für das Firmenpostfach ist.</p>
+                </div>
+                <div class="teaser">
+                    <div class="pic" style="background:linear-gradient(135deg,#2f5d50,#8cc5a8)"></div>
+                    <div class="kicker">Passwörter</div>
+                    <h4>Lang schlägt kompliziert: So merken Sie sich sichere Passwörter</h4>
+                    <p>Ein Satz statt Sonderzeichen-Salat – und ein Passwortmanager für den Rest.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="sans">
+        <div class="page">
+            <span>Das Beispielblatt – eine erfundene Zeitung zum Ausprobieren des ISAdd-Ons</span>
+            <span>Ohne Add-On: gestreifte Werbeflächen · mit Add-On: ISA-Banner</span>
+        </div>
+    </footer>
+</body>
+</html>

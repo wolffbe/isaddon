@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title i18n="catblock_options"></title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="options.css" />
+        <link rel="stylesheet" href="catblock.css" />
+        <script src="../lib/punycode.min.js"></script>
+        <script src="../lib/jquery.min.js"></script>
+        <script src="../js/port.js"></script>
+        <script src="../js/functions.js"></script>
+        <script src="../js/checkupdates.js"></script>
+        <script src="index.js"></script>
+    </head>
+    <body>
+        <header id="header">
+            <div class="wrap">
+                <a href="https://github.com/wolffbe/isaddon" class="left adblock-logo" target="_blank">
+                    <img id="logoIndex">
+                </a>
+            </div>
+            <nav id="desktopnav">
+                <a data-scripts="options/general.js" data-page="general" i18n="tabgeneral"></a>
+                <a data-scripts="options/support.js" data-page="support" i18n="tabsupport"></a>
+            </nav>
+            <nav id="mobilenav">
+                <button id="toggletabs"></button>
+                <div>
+                    <a data-scripts="options/general.js" data-page="general" i18n="tabgeneral"></a>
+                    <a data-scripts="options/support.js" data-page="support" i18n="tabsupport"></a>
+                </div>
+            </nav>
+        </header>
+
+        <div id="content">
+            <div id="general" class="options">
+                <div>
+                    <h2 i18n="generaloptions"></h2>
+                    <p>
+                        <label i18n="displayUUID"></label>
+                        <label id="uuid"></label>
+                    </p>
+
+                    <p>
+                        <label i18n="customizeServer"></label>
+                        <form>
+                            <label i18n="newServer"> </label>
+                            <input id="serverName" type="text" placeholder="http://localhost:8080"> 
+                            <button type="button" id="setServer" i18n="setServername"></button>
+                          </form>
+                    </p>
+
+                </div>
+            </div>
+            <div id="support" class="options">
+                <h2 i18n="catblock_adblocksupport"></h2>
+
+                <h3 i18n="foundbug"></h3>
+                <p>
+                    <span id="report" i18n="bugreport"></span>
+                </p>
+
+                <h3 i18n="questionoridea"></h3>
+                <p>
+                    <span i18n="supportsite"></span>
+                </p>
+
+            </div>
+        </div>
+
+        <footer>
+            <div id="translation_credits">
+                <span id="translator_credit"></span>
+                <span id="translator_names"></span>
+            </div>
+            <div id="versioninfo">
+                <img class="smalllogo" id="logoIndex1" />
+                <a href="https://github.com/wolffbe/isaddon" target="_blank">
+                    <span>ISAdd-On 1.0</span>
+                </a>
+            </div>
+            <div id="madebyus">
+                <span>Made with <span style="color:red;">♥</span> by <a href="https://github.com/wolffbe/isaddon" target="_blank">students from the DHBW Stuttgart</a></span>
+            </div>
+        </footer>
+    </body>
+</html>
