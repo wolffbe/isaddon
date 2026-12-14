@@ -5,7 +5,7 @@ it shows banners about information security in their place.
 
 > **This is a slightly improved version of the original add-on** from the
 > *ISA-Projekt* (6th semester, business informatics, DHBW Stuttgart, summer
-> 2018), written by a team of four students. The idea comes from our paper
+> 2018), written by a team of four students. The idea comes from our preprint
 > *Konzeptualisierung einer Kampagne zur Etablierung von Information Security
 > Awareness in Unternehmen* (2018).
 
